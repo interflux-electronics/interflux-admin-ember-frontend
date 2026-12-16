@@ -22,7 +22,7 @@ export default class SecureRoute extends Route {
     console.log('✅ rt');
 
     if (!this.auth.at) {
-      const url = `${this.api.host}/v1/auth/refresh`;
+      const url = `${this.api.host}/v1/auth/access-token`;
       const request = new Request(url, {
         method: 'POST',
         mode: 'cors',

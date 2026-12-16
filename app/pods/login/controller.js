@@ -24,7 +24,7 @@ export default class LoginController extends Controller {
     this.error = null;
     this.loading = true;
 
-    const url = `${this.api.host}/v1/auth/password/check`;
+    const url = `${this.api.host}/v1/auth/refresh-token`;
 
     const request = new Request(url, {
       method: 'POST',
