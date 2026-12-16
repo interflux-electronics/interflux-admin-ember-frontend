@@ -15,7 +15,6 @@ export default class LoginController extends Controller {
   @action
   submit() {
     this.logIn();
-    // this.auth.getToken.perform(this.email, this.password);
   }
 
   @action
@@ -25,13 +24,13 @@ export default class LoginController extends Controller {
     this.error = null;
     this.loading = true;
 
-    const url = `${this.api.host}/${this.api.namespace}/auth-token`;
+    const url = `${this.api.host}/v1/auth/password/check`;
 
     const request = new Request(url, {
       method: 'POST',
       mode: 'cors',
       headers: new Headers(this.api.headers),
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ user: { email, password } })
     });
 
     const fail = (error) => {
@@ -48,17 +47,11 @@ export default class LoginController extends Controller {
     this.loading = false;
 
     if (response.status !== 200) {
-      console.warn('Could not log in');
-      console.warn({ response, body });
-      this.error = `${response.status} ${response.statusText}`;
+      console.error('unable to get refresh token');
       return;
     }
 
-    const { token, expiry, uuid } = body.auth;
-
-    this.auth.remember('token', token);
-    this.auth.remember('expiry', expiry);
-    this.auth.remember('uuid', uuid);
+    this.auth.remember('rt', body['refresh-token']);
 
     this.email = null;
     this.password = null;

@@ -53,7 +53,7 @@ export default class ApiService extends Service {
 
     // The Authorization header is a JWT token added to all requests and
     // verified by the back-end on each protected endpoint.
-    headers['Authorization'] = this.auth.token || 'no-token';
+    headers['Authorization'] = this.auth.at || 'no-token';
 
     return headers;
   }
