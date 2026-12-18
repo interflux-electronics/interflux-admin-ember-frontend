@@ -19,18 +19,16 @@ export default class LoginController extends Controller {
 
   @action
   async logIn() {
-    const { email, password } = this;
-
     this.error = null;
     this.loading = true;
 
-    const url = `${this.api.host}/v1/auth/refresh-token`;
-
+    const { email, password } = this;
+    const url = `${this.api.host}/v1/auth/sessions`;
     const request = new Request(url, {
       method: 'POST',
       mode: 'cors',
       headers: new Headers(this.api.headers),
-      body: JSON.stringify({ user: { email, password } })
+      body: JSON.stringify({ email, password, strategy: 'password' })
     });
 
     const fail = (error) => {
@@ -39,19 +37,17 @@ export default class LoginController extends Controller {
     };
 
     const response = await fetch(request).catch(fail);
-
-    // Read the JSON from the Body (async promise)
-    // When back-end sends no JSON back, then status code should be 204
     const body = await response.json().catch(fail);
 
     this.loading = false;
 
-    if (response.status !== 200) {
+    if (response.status !== 201) {
       console.error('unable to get refresh token');
       return;
     }
 
-    this.auth.remember('rt', body['refresh-token']);
+    this.auth.remember('rt', body.rt);
+    this.auth.remember('at', body.at);
 
     this.email = null;
     this.password = null;

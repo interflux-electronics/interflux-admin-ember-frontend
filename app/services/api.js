@@ -62,9 +62,7 @@ export default class ApiService extends Service {
     if (response.errors && response.errors[0]) {
       const firstError = response.errors[0];
       const { status, code, detail } = firstError;
-      if (status && code && detail) {
-        console.error([status, code, detail].join(' - '));
-      }
+      console.error([status, code || 'no-code', detail || 'no-detail'].join(' - '));
     }
 
     // The request to the server was aborted
