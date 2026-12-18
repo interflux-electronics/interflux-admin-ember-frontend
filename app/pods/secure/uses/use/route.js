@@ -9,7 +9,7 @@ export default class UseRoute extends ModalRoute {
           'image',
           'use_images',
           'products',
-          'products.product_family',
+          'products.main_family',
           'product_uses'
         ].join(',')
       })
