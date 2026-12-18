@@ -26,7 +26,7 @@ export default class BaseRoute extends Route {
 
   // Not all users are able to see all of the resources on the left hand side of Admin.
   // This bit of logic prevents users from seeing routes for which they are not authorised.
-  beforeModel() {
+  async beforeModel() {
     super.activate();
 
     if (!this.needs) {

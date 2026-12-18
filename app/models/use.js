@@ -28,7 +28,7 @@ export default class UseModel extends Model {
   }
 
   get families() {
-    return this.products.mapBy('family').uniqBy('id').filterBy('id');
+    return this.products.mapBy('mainFamily').uniqBy('id').filterBy('id');
   }
 
   get url() {

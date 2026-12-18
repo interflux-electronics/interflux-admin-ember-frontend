@@ -5,7 +5,7 @@ export default class LoginRoute extends BaseRoute {
   @service auth;
 
   beforeModel() {
-    if (this.auth.token) {
+    if (this.auth.rt) {
       console.warn('Found auth token, redirecting to secure.index');
       this.router.transitionTo('secure.index');
     }
